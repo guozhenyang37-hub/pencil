@@ -1,0 +1,359 @@
+.app-root {
+  /* 外层页面容器：实现手机截图的“居中白底 + 外边距”视觉层级 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #fafafa;
+  padding: 16px;
+}
+
+.phone-frame {
+  /* 手机框：大圆角、阴影、固定宽度（用于接近移动端设计稿画布） */
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  background: #fbfbfd;
+  border-radius: 32px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+  padding: 12px 12px 8px;
+  box-sizing: border-box;
+}
+
+.screen {
+  /* 内容区：Header + Banner + Sections 的纵向排布 */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 8px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.status-bar {
+  /* 顶部状态栏：时间 + 右侧指示图标占位 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+  font-size: 12px;
+  color: #111827;
+}
+
+.status-time {
+  /* 顶部时间加粗 */
+  font-weight: 600;
+}
+
+.status-icons {
+  /* 顶部右侧图标占位（圆点样式） */
+  display: flex;
+  gap: 6px;
+}
+
+.status-bar-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.7);
+}
+
+.header {
+  /* Header 区域：三列布局（左头像 / 中间文字 / 右侧两按钮） */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 2px 2px;
+}
+
+.header-left {
+  width: 46px;
+  display: flex;
+  align-items: center;
+}
+
+.avatar-placeholder {
+  /* 左侧头像占位：浅灰色圆形 */
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #e5e7eb;
+}
+
+.header-center {
+  flex: 1;
+  padding: 0 6px;
+  min-width: 0;
+}
+
+.header-line1 {
+  /* Header 主标题：Hello, Azbin👋 */
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 20px;
+  line-height: 22px;
+}
+
+.header-line2 {
+  /* Header 副标题：Find your...（浅灰细字） */
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 14px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-right {
+  /* Header 右侧：搜索/通知两个圆按钮之间的间距 */
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.icon-btn {
+  /* Header 按钮基类：统一 44x44 圆形点击区 */
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  padding: 0;
+}
+
+.search-btn {
+  /* 搜索按钮：浅灰底（对应设计稿） */
+  background: #e5e7eb;
+}
+
+.notify-btn {
+  /* 通知按钮：橙色底（对应设计稿） */
+  background: #ff7a45;
+  color: #ffffff;
+}
+
+.promo-banner {
+  /* Banner 卡片：浅米色背景 + 大圆角 + 左文案右插图占位 */
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fdebe2;
+  border-radius: 26px;
+  padding: 16px 16px;
+}
+
+.promo-left {
+  min-width: 0;
+}
+
+.promo-title {
+  /* Banner 标题：Pet Lover Zone! */
+  font-size: 22px;
+  font-weight: 900;
+  color: #111827;
+  line-height: 24px;
+}
+
+.promo-desc {
+  /* Banner 描述：Join our community... */
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #6b7280;
+  line-height: 16px;
+  max-width: 220px;
+}
+
+.join-pill {
+  /* Banner 主按钮：Join Now 橙色胶囊 */
+  margin-top: 12px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: #ff7a45;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.promo-right {
+  /* Banner 右侧插图占位：灰色圆角矩形 */
+  width: 128px;
+  min-width: 128px;
+  height: 110px;
+  border-radius: 22px;
+  background: #e5e7eb;
+}
+
+.section-header {
+  /* Section 标题栏：标题左 + See All 右 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.section-title {
+  /* Section 标题：深色大字 */
+  font-size: 20px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.section-seeall {
+  /* See All 文本：橙色 */
+  border: none;
+  background: transparent;
+  color: #ff7a45;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.category-scroll {
+  /* Categories：横向滚动容器（胶囊间距+滚动隐藏） */
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 0 2px 4px;
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 0;
+}
+
+.category-chip {
+  /* Category 胶囊基类：未选中态浅底 + 圆角 + 微阴影 */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 20px rgba(17, 24, 39, 0.04);
+}
+
+.category-chip.active {
+  /* Category 胶囊选中态：橙底白字 */
+  background: #ff7a45;
+}
+
+.category-chip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.category-chip-icon.active {
+  background: #111827;
+  color: #ffffff;
+}
+
+.category-chip-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.category-chip-text.active {
+  color: #ffffff;
+}
+
+.pet-scroll {
+  /* Nearby Pets：横向滚动容器（3 张卡片横排展示） */
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 0 2px;
+}
+
+.pet-scroll::-webkit-scrollbar {
+  height: 0;
+}
+
+.pet-card {
+  /* PetCard：卡片圆角、白底、阴影、内边距 */
+  width: 160px;
+  min-width: 160px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 12px 25px rgba(17, 24, 39, 0.06);
+  padding: 12px 12px;
+  box-sizing: border-box;
+}
+
+.pet-photo {
+  /* PetCard 顶部图片占位：灰色块 */
+  height: 112px;
+  border-radius: 18px;
+  background: #e5e7eb;
+}
+
+.pet-name {
+  /* PetCard 名称：深色加粗 */
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.pet-distance {
+  /* PetCard 距离行：定位图标 + 灰色小字 */
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.pet-bottom {
+  /* PetCard 底部：价格左 + 收藏按钮右 */
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pet-price {
+  /* 价格强调：橙色 */
+  color: #ff7a45;
+  font-size: 16px;
+  font-weight: 1000;
+}
+
+.fav-btn {
+  /* 收藏按钮：浅粉底 + 橙色线条（未收藏） */
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: #fde0e6;
+  color: #ff7a45;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-btn.favorited {
+  /* 收藏按钮：橙色底 + 白心形（已收藏） */
+  background: #ff7a45;
+  color: #ffffff;
+}
